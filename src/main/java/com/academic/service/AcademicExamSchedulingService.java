@@ -3,6 +3,7 @@ package com.academic.service;
 import com.academic.dto.exam.*;
 import com.academic.response.StandardResponse;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 
 import java.util.Map;
 
@@ -31,6 +32,8 @@ public interface AcademicExamSchedulingService {
 
     StandardResponse<Map<String, Object>> deleteScheduleSlot(Long slotId);
 
+    StandardResponse<Map<String, Object>> deleteSubjectMatrix(Long subjectMatrixId);
+
     // ── Screen 4: Marks Entry & Result Processing ──────────────────────────────
     StandardResponse<MarksGridLoadResponse> loadMarksGrid(Long examId, Long classId, Long sectionId, Long subjectId, String assessmentComponent);
 
@@ -45,5 +48,6 @@ public interface AcademicExamSchedulingService {
     StandardResponse<Map<String, Object>> unlockMarks(MarksUnlockRequest request);
 
     byte[] exportMarksExcel(Long examId, Long classId, Long sectionId, Long subjectId);
+
 }
 

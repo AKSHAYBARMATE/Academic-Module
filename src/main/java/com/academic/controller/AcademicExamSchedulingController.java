@@ -82,6 +82,10 @@ public class AcademicExamSchedulingController {
         return ResponseEntity.ok(examSchedulingService.getSubjectMatrix(examId, classId));
     }
 
+    @DeleteMapping("/exam-management/deleteSubjectMatrix/{subjectMatrixId}")
+    public ResponseEntity<StandardResponse<Map<String, Object>>> deleteSubjectMatrix(@PathVariable Long subjectMatrixId) {
+        return ResponseEntity.ok(examSchedulingService.deleteSubjectMatrix(subjectMatrixId));
+    }
     // ─────────────────────────────────────────────────────────────────────────
     // Screen 3: Step 3 – Exam Schedule Slots
     // ─────────────────────────────────────────────────────────────────────────

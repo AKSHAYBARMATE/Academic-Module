@@ -383,6 +383,21 @@ public class AcademicExamSchedulingServiceImpl implements AcademicExamScheduling
         return StandardResponse.success(response, "Subject & marks matrix fetched successfully");
     }
 
+
+    @Override
+    @Transactional
+    public StandardResponse<Map<String, Object>> deleteSubjectMatrix(Long subjectMatrixId) {
+        AcademicExamSubjectMatrix academicExamSubjectMatrix = subjectMatrixRepository.findByIdAndIsDeletedFalse(subjectMatrixId)
+                .orElseThrow(() -> new RuntimeException("delete Subject Matrix  with ID: " + subjectMatrixId));
+
+        academicExamSubjectMatrix.setIsDeleted(true);
+        academicExamSubjectMatrix.setModifiedBy(getCurrentUserId());
+        academicExamSubjectMatrix.setModifiedAt(IstClock.nowDateTime());
+        subjectMatrixRepository.save(academicExamSubjectMatrix);
+        return StandardResponse.success(Map.of("id", subjectMatrixId, "deleted", true), "Schedule slot deleted successfully");
+    }
+
+
     // ─────────────────────────────────────────────────────────────────────────
     // Screen 3: Step 3 – Exam Schedule Slots
     // ─────────────────────────────────────────────────────────────────────────
@@ -540,6 +555,8 @@ public class AcademicExamSchedulingServiceImpl implements AcademicExamScheduling
         scheduleSlotRepository.save(slot);
         return StandardResponse.success(Map.of("id", slotId, "deleted", true), "Schedule slot deleted successfully");
     }
+
+
 
     private ExamScheduleSlotDto mapToSlotDto(AcademicExamScheduleSlot s) {
         String clsName = getMasterName(s.getClassId().intValue());
