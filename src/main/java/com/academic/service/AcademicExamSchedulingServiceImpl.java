@@ -598,13 +598,13 @@ public class AcademicExamSchedulingServiceImpl implements AcademicExamScheduling
                 .orElseThrow(() -> new RuntimeException("Exam not found with ID: " + examId));
 
         // Validation rule from Screen 4: "Only scheduled subjects appear for marks entry"
-        boolean isScheduled = scheduleSlotRepository
-                .isSubjectScheduled(examId, classId, sectionId, subjectId);
-        if (!isScheduled) {
-            return StandardResponse.error(
-                    "Selected subject is not scheduled for this class and section under " + exam.getExamName(),
-                    "SUBJECT_NOT_SCHEDULED", null);
-        }
+//        boolean isScheduled = scheduleSlotRepository
+//                .isSubjectScheduled(examId, classId, sectionId, subjectId);
+//        if (!isScheduled) {
+//            return StandardResponse.error(
+//                    "Selected subject is not scheduled for this class and section under " + exam.getExamName(),
+//                    "SUBJECT_NOT_SCHEDULED", null);
+//        }
 
         List<String> configuredComponents = (exam.getAssessmentComponents() != null && !exam.getAssessmentComponents().isEmpty())
                 ? exam.getAssessmentComponents()
